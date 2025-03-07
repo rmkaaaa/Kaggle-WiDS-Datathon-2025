@@ -29,3 +29,5 @@ def finite(values):
         raise ValueError("Nonfinite result")
 
 
+KEY = "participant_id"
+LABELS = ["ADHD_Outcome", "Sex_F"]
