@@ -31,3 +31,9 @@ def finite(values):
 
 KEY = "participant_id"
 LABELS = ["ADHD_Outcome", "Sex_F"]
+
+
+def excel(path):
+    df = pd.read_excel(path)
+    unique(df[KEY])
+    return df.set_index(KEY)
