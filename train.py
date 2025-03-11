@@ -37,3 +37,9 @@ def excel(path):
     df = pd.read_excel(path)
     unique(df[KEY])
     return df.set_index(KEY)
+
+
+def align(df, ids):
+    if set(df.index) != set(ids):
+        raise ValueError("Different participant sets")
+    return df.loc[ids]
