@@ -50,3 +50,8 @@ def outcomes():
     old = excel(DATA / "TRAIN_OLD/TRAINING_SOLUTIONS.xlsx")
     pd.testing.assert_frame_equal(y, align(old, y.index))
     return y[LABELS]
+
+
+def dictionary():
+    d = pd.read_excel(DATA / "Data Dictionary.xlsx")
+    return set(d.Field.dropna())
