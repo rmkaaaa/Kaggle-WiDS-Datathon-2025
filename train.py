@@ -43,3 +43,10 @@ def align(df, ids):
     if set(df.index) != set(ids):
         raise ValueError("Different participant sets")
     return df.loc[ids]
+
+
+def outcomes():
+    y = excel(DATA / "TRAIN_NEW/TRAINING_SOLUTIONS.xlsx")
+    old = excel(DATA / "TRAIN_OLD/TRAINING_SOLUTIONS.xlsx")
+    pd.testing.assert_frame_equal(y, align(old, y.index))
+    return y[LABELS]
