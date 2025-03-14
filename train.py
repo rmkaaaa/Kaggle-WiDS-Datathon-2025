@@ -55,3 +55,10 @@ def outcomes():
 def dictionary():
     d = pd.read_excel(DATA / "Data Dictionary.xlsx")
     return set(d.Field.dropna())
+
+
+def metadata(folder, ids):
+    numeric = excel(next(folder.glob("*QUANTITATIVE*.xlsx")))
+    cats = excel(next(folder.glob("*CATEGORICAL*.xlsx")))
+    encoded = pd.get_dummies(cats.astype("string"), dummy_na=True, dtype=float)
+    return pd.concat([align(numeric, ids), align(encoded, ids)], axis=1)
