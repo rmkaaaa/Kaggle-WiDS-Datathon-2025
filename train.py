@@ -62,3 +62,16 @@ def metadata(folder, ids):
     cats = excel(next(folder.glob("*CATEGORICAL*.xlsx")))
     encoded = pd.get_dummies(cats.astype("string"), dummy_na=True, dtype=float)
     return pd.concat([align(numeric, ids), align(encoded, ids)], axis=1)
+
+
+def edges(folder, ids):
+    path = next(folder.glob("*CONNECTOME*.csv"))
+    chunks = []
+    for block in pd.read_csv(path, index_col=0, chunksize=80):
+        if block.shape[1] != 19900:
+            raise ValueError("Unexpected edge count")
+        x = block.to_numpy(dtype=float)
+        chunks.append(pd.DataFrame(dict(mean=np.nanmean(x, axis=1),
+                                        sd=np.nanstd(x, axis=1),
+                                        positive=(x > 0).mean(axis=1)), index=block.index))
+    return align(pd.concat(chunks), ids)
