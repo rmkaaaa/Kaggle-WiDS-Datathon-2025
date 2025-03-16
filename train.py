@@ -81,3 +81,8 @@ def inputs(folder, ids):
     meta = metadata(folder, ids)
     extra = edges(folder, ids)
     return {"metadata": meta, "combined": meta.join(extra)}
+
+
+def split(y):
+    return train_test_split(y.index, test_size=.2, random_state=SEED,
+                            stratify=y.ADHD_Outcome * 2 + y.Sex_F)
