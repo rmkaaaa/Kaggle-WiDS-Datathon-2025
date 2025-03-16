@@ -75,3 +75,9 @@ def edges(folder, ids):
                                         sd=np.nanstd(x, axis=1),
                                         positive=(x > 0).mean(axis=1)), index=block.index))
     return align(pd.concat(chunks), ids)
+
+
+def inputs(folder, ids):
+    meta = metadata(folder, ids)
+    extra = edges(folder, ids)
+    return {"metadata": meta, "combined": meta.join(extra)}
