@@ -86,3 +86,9 @@ def inputs(folder, ids):
 def split(y):
     return train_test_split(y.index, test_size=.2, random_state=SEED,
                             stratify=y.ADHD_Outcome * 2 + y.Sex_F)
+
+
+def estimator(kind):
+    classifier = (RidgeClassifier(alpha=20, class_weight="balanced") if kind == "ridge"
+                  else LogisticRegression(C=.2, class_weight="balanced", max_iter=600))
+    return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), classifier)
