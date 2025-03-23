@@ -92,3 +92,14 @@ def estimator(kind):
     classifier = (RidgeClassifier(alpha=20, class_weight="balanced") if kind == "ridge"
                   else LogisticRegression(C=.2, class_weight="balanced", max_iter=600))
     return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), classifier)
+
+
+def predict(x, y, z, kind):
+    z = z.reindex(columns=x.columns, fill_value=0)
+    result = pd.DataFrame(index=z.index)
+    for label in LABELS:
+        if kind == "majority":
+            result[label] = y[label].mode().iat[0]
+        else:
+            result[label] = estimator(kind).fit(x, y[label]).predict(z)
+    return result
