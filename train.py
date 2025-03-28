@@ -103,3 +103,10 @@ def predict(x, y, z, kind):
         else:
             result[label] = estimator(kind).fit(x, y[label]).predict(z)
     return result
+
+
+def score(y, pred):
+    weights = 1 + y.eq(1).all(axis=1).astype(int)
+    result = {c: f1_score(y[c], pred[c], sample_weight=weights, zero_division=0) for c in LABELS}
+    result["mean"] = np.mean(list(result.values()))
+    return result
