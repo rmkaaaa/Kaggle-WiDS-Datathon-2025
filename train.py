@@ -110,3 +110,13 @@ def score(y, pred):
     result = {c: f1_score(y[c], pred[c], sample_weight=weights, zero_division=0) for c in LABELS}
     result["mean"] = np.mean(list(result.values()))
     return result
+
+
+def evaluate(y, sets):
+    fit, valid = split(y)
+    rows = {}
+    for key, x in sets.items():
+        for kind in ["majority", "ridge", "logistic"]:
+            pred = predict(x.loc[fit], y.loc[fit], x.loc[valid], kind)
+            rows[key + "/" + kind] = score(y.loc[valid], pred)
+    return pd.DataFrame(rows).T
