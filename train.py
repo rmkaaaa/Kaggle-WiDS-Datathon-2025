@@ -127,3 +127,14 @@ def submit(pred, sample):
     if not pred.isin([0, 1]).all().all():
         raise ValueError("Nonbinary output")
     pred[LABELS].to_csv("submission.csv")
+
+
+def main():
+    y = outcomes()
+    sample = excel(DATA / "SAMPLE_SUBMISSION.xlsx")
+    assert dictionary() and set(y.index).isdisjoint(sample.index)
+    sets = inputs(DATA / "TRAIN_NEW", y.index)
+    sets["old"] = inputs(DATA / "TRAIN_OLD", y.index)["combined"]
+    scores = evaluate(y, sets)
+    scores.to_csv("scores.csv")
+    print(scores)
