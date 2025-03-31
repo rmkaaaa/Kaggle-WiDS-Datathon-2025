@@ -120,3 +120,10 @@ def evaluate(y, sets):
             pred = predict(x.loc[fit], y.loc[fit], x.loc[valid], kind)
             rows[key + "/" + kind] = score(y.loc[valid], pred)
     return pd.DataFrame(rows).T
+
+
+def submit(pred, sample):
+    pred = align(pred, sample.index)
+    if not pred.isin([0, 1]).all().all():
+        raise ValueError("Nonbinary output")
+    pred[LABELS].to_csv("submission.csv")
