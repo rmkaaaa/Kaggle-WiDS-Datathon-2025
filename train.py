@@ -138,3 +138,7 @@ def main():
     scores = evaluate(y, sets)
     scores.to_csv("scores.csv")
     print(scores)
+    current = scores.loc[~scores.index.str.startswith("old/")]
+    key, kind = current["mean"].idxmax().split("/")
+    future = inputs(DATA / "TEST", sample.index)
+    submit(predict(sets[key], y, future[key], kind), sample)
