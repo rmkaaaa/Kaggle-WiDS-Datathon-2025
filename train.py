@@ -142,3 +142,7 @@ def main():
     key, kind = current["mean"].idxmax().split("/")
     future = inputs(DATA / "TEST", sample.index)
     submit(predict(sets[key], y, future[key], kind), sample)
+
+
+if __name__ == "__main__":
+    main()
