@@ -11,3 +11,6 @@ template = pd.read_excel(t.DATA / "SAMPLE_SUBMISSION.xlsx")
 class Checks(unittest.TestCase):
     def test_scores(self):
         self.assertFalse(s.isna().any().any())
+
+    def test_participant_count(self):
+        self.assertTrue(len(out)==304)
