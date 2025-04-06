@@ -14,3 +14,6 @@ class Checks(unittest.TestCase):
 
     def test_participant_count(self):
         self.assertTrue(len(out)==304)
+
+    def test_binary_labels(self):
+        self.assertTrue(out[t.LABELS].isin([0,1]).all().all())
