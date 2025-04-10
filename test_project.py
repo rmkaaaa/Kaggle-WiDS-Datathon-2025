@@ -17,3 +17,6 @@ class Checks(unittest.TestCase):
 
     def test_binary_labels(self):
         self.assertTrue(out[t.LABELS].isin([0,1]).all().all())
+
+    def test_release_alignment(self):
+        self.assertTrue(len(t.outcomes())==1213)
