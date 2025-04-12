@@ -20,3 +20,6 @@ class Checks(unittest.TestCase):
 
     def test_release_alignment(self):
         self.assertTrue(len(t.outcomes())==1213)
+
+    def test_model_count(self):
+        self.assertTrue(len(s)==9)
