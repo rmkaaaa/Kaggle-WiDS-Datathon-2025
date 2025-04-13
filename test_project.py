@@ -23,3 +23,6 @@ class Checks(unittest.TestCase):
 
     def test_model_count(self):
         self.assertTrue(len(s)==9)
+
+    def test_f1_range(self):
+        self.assertTrue(s["mean"].between(0,1).all())
