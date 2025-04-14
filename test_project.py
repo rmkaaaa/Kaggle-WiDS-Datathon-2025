@@ -26,3 +26,6 @@ class Checks(unittest.TestCase):
 
     def test_f1_range(self):
         self.assertTrue(s["mean"].between(0,1).all())
+
+    def test_target_averaging(self):
+        self.assertTrue(np.allclose(s["mean"],s[t.LABELS].mean(axis=1)))
