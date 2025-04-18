@@ -29,3 +29,6 @@ class Checks(unittest.TestCase):
 
     def test_target_averaging(self):
         self.assertTrue(np.allclose(s["mean"],s[t.LABELS].mean(axis=1)))
+
+    def test_dictionary_fields(self):
+        self.assertTrue(t.dictionary() != set())
