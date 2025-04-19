@@ -32,3 +32,6 @@ class Checks(unittest.TestCase):
 
     def test_dictionary_fields(self):
         self.assertTrue(t.dictionary() != set())
+
+    def test_participant_separation(self):
+        self.assertTrue(set(out.participant_id).isdisjoint(t.outcomes().index))
