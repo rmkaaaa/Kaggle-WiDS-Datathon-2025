@@ -35,3 +35,6 @@ class Checks(unittest.TestCase):
 
     def test_participant_separation(self):
         self.assertTrue(set(out.participant_id).isdisjoint(t.outcomes().index))
+
+    def test_template_schema(self):
+        self.assertTrue(list(out)==list(template))
