@@ -38,3 +38,6 @@ class Checks(unittest.TestCase):
 
     def test_template_schema(self):
         self.assertTrue(list(out)==list(template))
+
+    def test_row_order(self):
+        self.assertTrue(out.iloc[:,0].equals(template.iloc[:,0]))
