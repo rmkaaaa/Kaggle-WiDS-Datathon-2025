@@ -41,3 +41,6 @@ class Checks(unittest.TestCase):
 
     def test_row_order(self):
         self.assertTrue(out.iloc[:,0].equals(template.iloc[:,0]))
+
+    def test_finite_predictions(self):
+        self.assertTrue(np.isfinite(out.iloc[:,1:]).all().all())
