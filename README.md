@@ -14,4 +14,17 @@ Current metadata alone reached 0.6941 with ridge. Adding edge summaries yielded 
 
 Версии сопоставлены по участникам. На новой версии три сводных признака связности не улучшили результат. Это учебный анализ данных соревнования.
 
+## Reproduce
+
+Place TRAIN_NEW/, TRAIN_OLD/, TEST/, Data Dictionary.xlsx and SAMPLE_SUBMISSION.xlsx under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local submission.csv stays outside Git. No leaderboard submission is included.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
